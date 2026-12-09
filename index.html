@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Links | Wendel Santana</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Anton/Oswald para títulos de impacto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Estilos personalizados para texturas, fontes de impacto e efeitos de brilho */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d0d;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .font-impact {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 0.03em;
+        }
+
+        /* Textura de fundo estilo parede escura/concreto */
+        .bg-wall-texture {
+            background-color: #0e0e0e;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.12) 0%, transparent 50%),
+                radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+            background-size: 100% 100%, 24px 24px;
+        }
+
+        /* Efeito de brilho roxo nas bordas dos cards */
+        .card-glow {
+            position: relative;
+            border: 1px solid rgba(192, 132, 252, 0.35);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), 0 0 15px rgba(168, 85, 247, 0.15);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .card-glow:hover {
+            transform: translateY(-4px) scale(1.01);
+            border-color: rgba(192, 132, 252, 0.85);
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.9), 0 0 25px rgba(168, 85, 247, 0.4);
+        }
+
+        .card-glow:active {
+            transform: scale(0.98);
+        }
+
+        /* Animação suave no cabeçalho ao rolar a página */
+        .header-pill {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: all 0.3s ease;
+        }
+
+        .header-pill.scrolled {
+            background: rgba(20, 20, 22, 0.85);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Animação do cursor de clique */
+        @keyframes pulse-click {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-2px, -2px) scale(1.1); }
+        }
+        .animate-cursor {
+            animation: pulse-click 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-wall-texture min-h-screen antialiased selection:bg-purple-600 selection:text-white">
+
+    <!-- Container Principal Mobile-First (Centralizado como um app) -->
+    <div class="max-w-md mx-auto min-h-screen relative pb-12">
+
+        <!-- Cabeçalho Flutuante (Pill Header com Avatar) -->
+        <header class="sticky top-3 z-40 px-4 pt-2">
+            <div id="floatingHeader" class="header-pill w-full h-16 rounded-full bg-zinc-900/60 border border-white/10 flex items-center justify-center relative overflow-hidden">
+                <!-- Brilho sutil interno -->
+                <div class="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none"></div>
+                
+                <!-- Foto de Perfil Centralizada -->
+                <div class="relative w-12 h-12 rounded-full overflow-hidden border-2 border-purple-500/50 shadow-lg shadow-purple-500/20 bg-zinc-800">
+                    <img 
+                        id="avatarImage"
+                        src="1138093.webp" 
+                        alt="Wendel Santana" 
+                        class="w-full h-full object-cover object-top"
+                        onerror="this.src='https://placehold.co/150x150/18181b/a855f7?text=WS'"
+                    >
+                </div>
+
+                <!-- Botão discreto de Edição/Personalização (Canto direito) -->
+                <button onclick="openEditModal()" title="Personalizar textos e links" class="absolute right-4 p-2 rounded-full text-zinc-400 hover:text-white hover:bg-white/10 transition">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Seção de Título Principal (Estilo Seleção de Design / Photoshop) -->
+        <section class="px-5 pt-7 pb-6 text-center">
+            <div class="inline-flex items-center justify-center flex-wrap gap-1.5 text-xl sm:text-2xl font-bold tracking-tight">
+                <span class="text-white font-semibold mr-1">Links</span>
+                
+                <!-- Caixa com alças de seleção roxas nos 4 cantos -->
+                <div class="relative inline-block px-3 py-1 border border-purple-500/80 bg-purple-950/20">
+                    <!-- Bolinhas dos 4 cantos -->
+                    <span class="w-2 h-2 rounded-full bg-purple-400 border border-zinc-950 absolute -top-1 -left-1"></span>
+                    <span class="w-2 h-2 rounded-full bg-purple-400 border border-zinc-950 absolute -top-1 -right-1"></span>
+                    <span class="w-2 h-2 rounded-full bg-purple-400 border border-zinc-950 absolute -bottom-1 -left-1"></span>
+                    <span class="w-2 h-2 rounded-full bg-purple-400 border border-zinc-950 absolute -bottom-1 -right-1"></span>
+                    
+                    <span id="display-brand-name" class="text-purple-400 font-extrabold uppercase tracking-wide">
+                        WENDEL SANTANA
+                    </span>
+                </div>
+            </div>
+
+            <!-- Linha divisória sutil -->
+            <div class="w-full h-px bg-gradient-to-r from-transparent via-zinc-700/70 to-transparent mt-6"></div>
+        </section>
+
+        <!-- Lista de Banners / Cartões de Links -->
+        <main id="cardsContainer" class="px-4 space-y-5">
+            <!-- Os cards serão renderizados via JavaScript para permitir edição fácil e interatividade -->
+        </main>
+
+        <!-- Rodapé com Ícone do Instagram -->
+        <footer class="mt-10 pb-6 px-4 flex flex-col items-center justify-center">
+            <a id="instagramLink" href="https://www.instagram.com/wsantanabarber?hvrq=bjFocXA5b3l6enNo" target="_blank" rel="noopener noreferrer" onclick="handleSocialClick(event)" class="w-12 h-12 rounded-2xl border border-white/25 bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] hover:brightness-110 hover:border-white/50 flex items-center justify-center text-white shadow-lg shadow-pink-600/30 transition transform hover:-translate-y-1" aria-label="Instagram">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+            </a>
+        </footer>
+
+    </div>
+
+    <!-- Notificação Toast (Feedback ao clicar em um link) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+        <div class="bg-zinc-900/95 border border-purple-500/50 text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2.5 text-xs font-medium backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-purple-400 animate-ping"></span>
+            <span id="toastMessage">Abrindo link...</span>
+        </div>
+    </div>
+
+    <!-- Modal de Personalização Rápida (Para o usuário adaptar o modelo) -->
+    <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md p-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-3 mb-4">
+                <h3 class="font-bold text-base text-white flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-purple-400"></i>
+                    Personalizar Página
+                </h3>
+                <button onclick="closeEditModal()" class="text-zinc-400 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-zinc-400 text-xs mb-1">Foto de Perfil (Topo)</label>
+                    <input id="inputAvatarFile" type="file" accept="image/*" onchange="previewAvatar(event)" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-1.5 text-zinc-300 text-xs file:mr-3 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-purple-600 file:text-white hover:file:bg-purple-500 cursor-pointer">
+                </div>
+                <div>
+                    <label class="block text-zinc-400 text-xs mb-1">Imagem do Card "Agende seu Horário"</label>
+                    <input id="inputScheduleCardFile" type="file" accept="image/*" onchange="previewScheduleCardImage(event)" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-1.5 text-zinc-300 text-xs file:mr-3 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-purple-600 file:text-white hover:file:bg-purple-500 cursor-pointer">
+                </div>
+                <div>
+                    <label class="block text-zinc-400 text-xs mb-1">Imagem do Card "Salvar Contato"</label>
+                    <input id="inputContactCardFile" type="file" accept="image/*" onchange="previewContactCardImage(event)" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-1.5 text-zinc-300 text-xs file:mr-3 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-purple-600 file:text-white hover:file:bg-purple-500 cursor-pointer">
+                </div>
+                <div>
+                    <label class="block text-zinc-400 text-xs mb-1">Imagem do Card "Atendimento a Domicílio"</label>
+                    <input id="inputHomeCardFile" type="file" accept="image/*" onchange="previewHomeCardImage(event)" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-1.5 text-zinc-300 text-xs file:mr-3 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-purple-600 file:text-white hover:file:bg-purple-500 cursor-pointer">
+                </div>
+                <div>
+                    <label class="block text-zinc-400 text-xs mb-1">Nome na Caixa de Destaque</label>
+                    <input id="inputBrandName" type="text" value="WENDEL SANTANA" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                </div>
+                <div>
+                    <label class="block text-zinc-400 text-xs mb-1">Link do Perfil no Instagram</label>
+                    <input id="inputInstagramUrl" type="url" placeholder="https://instagram.com/seu_perfil" value="https://www.instagram.com/wsantanabarber?hvrq=bjFocXA5b3l6enNo" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-white text-xs focus:outline-none focus:border-purple-500">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button onclick="closeEditModal()" class="px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium transition">
+                        Cancelar
+                    </button>
+                    <button onclick="saveChanges()" class="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition">
+                        Aplicar Alterações
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados estruturados dos 3 cartões solicitados
+        const linkCards = [
+            {
+                id: 1,
+                subtitle: "ATENDIMENTO NA BARBEARIA",
+                title: "AGENDE SEU HORÁRIO",
+                cta: "Acesse CLICANDO AQUI",
+                theme: "purple",
+                gradient: "from-purple-950 via-fuchsia-900/70 to-zinc-950",
+                accentColor: "text-purple-300",
+                ctaBg: "bg-black/40 border-purple-400/50",
+                image: "1140837.png",
+                url: "https://agendas.link/brunowillhamebarbearia?fbclid=PAb21jcARAzGxleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAaeH6_AEThdD5iAPHjhNcSUF6T9ZGF_KlJMgzr_H2PGNCxutvB5eVOf3HtQeRA_aem_WK8CJfhBkYEfzYbxqzg3TA",
+                showScissors: true,
+                compactTitle: true
+            },
+            {
+                id: 2,
+                subtitle: "AGENDA TELEFÔNICA",
+                title: "SALVAR CONTATO",
+                cta: "CLIQUE PARA SALVAR",
+                theme: "gold",
+                gradient: "from-zinc-950 via-amber-950/60 to-zinc-900",
+                accentColor: "text-amber-400",
+                ctaBg: "bg-amber-950/60 border-amber-400/50",
+                image: "1142164.png",
+                url: "#salvar-contato",
+                action: "vcard",
+                showScissors: false,
+                compactTitle: true
+            },
+            {
+                id: 3,
+                subtitle: "CONFORTO E EXCLUSIVIDADE",
+                title: "ATENDIMENTO A DOMICÍLIO",
+                cta: "AGENDE PELO WHATSAPP",
+                theme: "emerald",
+                gradient: "from-emerald-950 via-emerald-900/80 to-zinc-950",
+                accentColor: "text-emerald-300",
+                ctaBg: "bg-black/40 border-emerald-400/50",
+                image: "1140853.png",
+                url: "https://wa.me/5591984207533",
+                showScissors: true,
+                compactTitle: true
+            }
+        ];
+
+        // Função para gerar e baixar arquivo de contato (.vcf) diretamente no celular
+        function downloadVCard() {
+            const name = document.getElementById('display-brand-name').innerText.trim() || "Wendel Santana";
+            const vcard = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                `FN:${name} - Barbeiro`,
+                `N:Santana;Wendel;;;`,
+                "TEL;TYPE=CELL,VOICE:+5591984207533",
+                "URL:https://agendas.link/brunowillhamebarbearia",
+                "NOTE:Agendamento e atendimento a domicílio",
+                "END:VCARD"
+            ].join("\n");
+
+            const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.setAttribute("download", `${name.replace(/\s+/g, '_')}.vcf`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        // Renderiza os cards dinamicamente
+        function renderCards() {
+            const container = document.getElementById('cardsContainer');
+            container.innerHTML = linkCards.map(card => {
+                const isExternal = card.url.startsWith('http');
+                return `
+                <a href="${card.url}" 
+                   ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''}
+                   onclick="handleCardClick(event, '${card.title}', '${card.url}', '${card.action || ''}')" 
+                   class="card-glow block relative w-full h-44 sm:h-48 rounded-2xl overflow-hidden bg-gradient-to-r ${card.gradient} group">
+                    
+                    <!-- Textura sutil de mapa/linhas ao fundo -->
+                    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+
+                    <!-- Ícone de Tesoura no canto superior direito -->
+                    ${card.showScissors ? `
+                        <div class="absolute top-3 right-3.5 z-20 text-white/70">
+                            <i data-lucide="scissors" class="w-5 h-5 -rotate-45"></i>
+                        </div>
+                    ` : ''}
+
+                    <!-- Foto do Personagem à Esquerda -->
+                    <div class="absolute left-0 bottom-0 h-full w-[46%] overflow-hidden">
+                        <img src="${card.image}" alt="${card.title}" 
+                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.src='https://placehold.co/300x400/18181b/a855f7?text=IMAGEM'">
+                        <!-- Degradê para fundir a foto com o fundo do card -->
+                        <div class="absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-black/60 to-transparent"></div>
+                    </div>
+
+                    <!-- Conteúdo de Texto à Direita -->
+                    <div class="relative z-10 h-full ml-[42%] pr-4 pl-2 flex flex-col items-center justify-center text-center">
+                        <span class="text-[11px] sm:text-xs font-semibold tracking-wide text-white/90 drop-shadow">
+                            ${card.subtitle}
+                        </span>
+                        
+                        <h3 class="font-impact text-2xl sm:text-3xl leading-none mt-1 text-white uppercase drop-shadow-md">
+                            ${card.title}
+                        </h3>
+
+                        <!-- Botão / Pílula de Chamada para Ação -->
+                        <div class="mt-3">
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wide text-white border ${card.ctaBg} shadow-inner group-hover:bg-white group-hover:text-zinc-950 transition-colors">
+                                ${card.cta}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Cursor de clique no canto inferior direito -->
+                    <div class="absolute bottom-2.5 right-3 z-20 text-white/80 animate-cursor">
+                        <i data-lucide="mouse-pointer-2" class="w-4 h-4 fill-white"></i>
+                    </div>
+                </a>
+                `;
+            }).join('');
+
+            // Reinicializa os ícones Lucide após inserir HTML dinâmico
+            lucide.createIcons();
+        }
+
+        // Efeito no cabeçalho flutuante durante a rolagem
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('floatingHeader');
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Feedback visual ao clicar nos cards
+        let toastTimeout;
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = text;
+            
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2500);
+        }
+
+        function handleCardClick(e, title, url, action) {
+            if (action === 'vcard') {
+                e.preventDefault();
+                downloadVCard();
+                showToast('Cartão de contato (.vcf) baixado!');
+                return;
+            }
+            showToast(`Abrindo: ${title}`);
+        }
+
+        function handleSocialClick(e) {
+            const igHref = document.getElementById('instagramLink').getAttribute('href');
+            if (!igHref || igHref === 'https://instagram.com/' || igHref === '#') {
+                e.preventDefault();
+                openEditModal();
+                showToast('Configure o link do seu Instagram!');
+                return;
+            }
+            showToast('Abrindo Instagram...');
+        }
+
+        // Funções do Modal de Personalização
+        function openEditModal() {
+            const modal = document.getElementById('editModal');
+            document.getElementById('inputBrandName').value = document.getElementById('display-brand-name').innerText;
+            document.getElementById('inputInstagramUrl').value = document.getElementById('instagramLink').getAttribute('href');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('editModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function previewAvatar(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('avatarImage').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function previewScheduleCardImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    linkCards[0].image = e.target.result;
+                    renderCards();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function previewContactCardImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    linkCards[1].image = e.target.result;
+                    renderCards();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function previewHomeCardImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    linkCards[2].image = e.target.result;
+                    renderCards();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function saveChanges() {
+            const newName = document.getElementById('inputBrandName').value.trim();
+            const newIgUrl = document.getElementById('inputInstagramUrl').value.trim();
+            
+            if (newName) {
+                document.getElementById('display-brand-name').innerText = newName;
+            }
+            if (newIgUrl) {
+                const formattedUrl = newIgUrl.startsWith('http') ? newIgUrl : `https://instagram.com/${newIgUrl.replace('@', '')}`;
+                document.getElementById('instagramLink').setAttribute('href', formattedUrl);
+            }
+            
+            closeEditModal();
+            showToast('Alterações aplicadas com sucesso!');
+        }
+
+        // Inicialização
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCards();
+        });
+    </script>
+</body>
+</html>
